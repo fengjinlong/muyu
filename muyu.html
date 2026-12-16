@@ -2,8 +2,23 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>静心木鱼</title>
-<meta name="claude:search" content="一个东方禅意极简风格的电子木鱼解压页面。点击木鱼即可听到合成的木质敲击声，并看到涟漪与“功德 +1”飘字，支持自动敲击、三档节奏、暗色与宣纸暖白主题。类似电子木鱼、功德计数器。">
+<title>静心木鱼 - 在线电子木鱼，手机解压静心</title>
+<meta name="description" content="静心木鱼是一款免费的在线电子木鱼，轻触即可敲击，木质音效、功德飘字、自动敲击三档节奏，手机上打开即用，无需下载。">
+<meta name="keywords" content="电子木鱼,在线木鱼,静心木鱼,敲木鱼,解压">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://你的域名/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="静心木鱼">
+<meta property="og:title" content="静心木鱼 - 在线电子木鱼">
+<meta property="og:description" content="轻触木鱼，息心忘虑。免费在线电子木鱼，手机即开即用。">
+<meta property="og:url" content="https://你的域名/">
+<meta property="og:image" content="https://你的域名/cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪵%3C/text%3E%3C/svg%3E">
+<!-- 搜索引擎站点验证，拿到验证码后再取消注释 -->
+<!-- <meta name="google-site-verification" content="xxxx"> -->
+<!-- <meta name="baidu-site-verification" content="xxxx"> -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#181615">
 <style>
@@ -40,7 +55,27 @@ footer{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px
 #tempos.show{opacity:1;pointer-events:auto}
 .hint{font-size:12px;letter-spacing:.35em;color:var(--sub);margin:0}
 .reset{font:inherit;font-size:11px;letter-spacing:.15em;color:var(--sub);background:none;border:0;padding:4px;text-decoration:underline dotted;text-underline-offset:4px}
+.seo{font-size:11px;letter-spacing:.12em;color:var(--sub);margin:0;text-align:center;opacity:.8}
+#about{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px}
+#about[hidden]{display:none}
+.about-box{max-width:420px;max-height:80%;overflow:auto;box-sizing:border-box;background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:20px;font-size:14px;line-height:1.9;color:var(--tx)}
+.about-box h2{margin:0 0 8px;font-size:16px;letter-spacing:.2em}
+.about-box p{margin:0 0 10px}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "静心木鱼",
+  "alternateName": "在线电子木鱼",
+  "url": "https://你的域名/",
+  "description": "免费的在线电子木鱼，木质音效、功德飘字、自动敲击，手机即开即用。",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "zh-CN",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
 </head>
 <body>
 <div id="app">
@@ -59,7 +94,7 @@ footer{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px
 
   <main>
     <div class="stage" id="stage">
-      <div id="fish">
+      <div id="fish" role="button" aria-label="敲木鱼">
 <svg viewBox="0 0 200 190">
   <defs>
     <radialGradient id="wood" cx="38%" cy="30%" r="80%">
@@ -94,8 +129,22 @@ footer{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px
     </div>
     <div class="row" id="tempos"></div>
     <p class="hint">轻触木鱼，息心忘虑</p>
-    <button class="reset" id="reset">重置今日计数</button>
+    <p class="seo">在线电子木鱼 · 木质音效 · 手机即开即用</p>
+    <div class="row">
+      <button class="reset" id="reset">重置今日计数</button>
+      <button class="reset" id="about-open">关于</button>
+    </div>
   </footer>
+</div>
+
+<div id="about" hidden>
+  <div class="about-box">
+    <h2>关于静心木鱼</h2>
+    <p>静心木鱼是一款免费的在线电子木鱼，专注于敲击本身，没有广告和复杂功能。轻触木鱼，即可听到清润的木质敲击声，并看到涟漪与「功德 +1」飘字。</p>
+    <p>支持手动敲击与自动敲击，自动模式有悠缓、适中、密集三档节奏；可切换暗色与宣纸暖白两种主题。</p>
+    <p>音效由浏览器实时合成，无需下载任何文件。你的功德计数只保存在本机浏览器中。</p>
+    <button class="chip" id="about-close">关闭</button>
+  </div>
 </div>
 
 <script>
@@ -275,6 +324,8 @@ footer{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px
   $('theme').onclick = function () { S.light = !S.light; save(); render(); };
   $('snd').onclick = function () { S.sound = !S.sound; save(); render(); };
   $('reset').onclick = function () { S.count = 0; save(); render(); };
+  $('about-open').onclick = function () { $('about').hidden = false; };
+  $('about-close').onclick = function () { $('about').hidden = true; };
 
   render();
 })();

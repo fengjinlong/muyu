@@ -67,6 +67,8 @@
 
 ```text
 muyu.html   # 完整页面
+robots.txt  # 搜索引擎抓取规则
+sitemap.xml # 站点地图
 README.md
 ```
 
@@ -78,3 +80,8 @@ README.md
 - **服务器**：`82.156.242.188`，Nginx 静态托管，子路径 `/muyu/` 对外访问；站点目录 `/var/www/muyu/`。
 - **Secret**：仓库需配置 Actions Secret `DEPLOY_SSH_KEY`（部署服务器 SSH 私钥），私钥不明文入库。
 - 本机修改后也可手动同步：`rsync -avz muyu.html root@82.156.242.188:/var/www/muyu/index.html`。
+
+## SEO 备注
+
+- 页面内 `canonical`、`og:url`、`og:image`、`robots.txt`、`sitemap.xml` 中的 `https://你的域名/` 均为占位，绑定正式域名并部署到根路径后全局替换。
+- 当前为 IP + HTTP + 子路径部署，搜索引擎收录效果有限；上线正式域名、HTTPS（做百度流量还需 ICP 备案）后，再到 Google Search Console / 百度搜索资源平台提交站点地图并验证站点。

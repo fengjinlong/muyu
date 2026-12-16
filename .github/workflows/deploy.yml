@@ -20,11 +20,12 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
 
-      # 3. 单文件纯静态：把 muyu.html 同步为服务器站点入口 index.html
+      # 3. 纯静态：muyu.html 同步为站点入口 index.html，附带 robots/sitemap
       #    站点目录 /var/www/muyu/，经 Nginx 以子路径 /muyu/ 对外提供
       - name: Sync site to server
         run: |
-          rsync -avz \
-            -e "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
-            muyu.html \
+          SSH="ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+          rsync -avz -e "$SSH" muyu.html \
             root@82.156.242.188:/var/www/muyu/index.html
+          rsync -avz -e "$SSH" robots.txt sitemap.xml \
+            root@82.156.242.188:/var/www/muyu/
