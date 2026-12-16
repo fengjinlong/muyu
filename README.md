@@ -83,5 +83,6 @@ README.md
 
 ## SEO 备注
 
-- 页面内 `canonical`、`og:url`、`og:image`、`robots.txt`、`sitemap.xml` 中的 `https://你的域名/` 均为占位，绑定正式域名并部署到根路径后全局替换。
-- 当前为 IP + HTTP + 子路径部署，搜索引擎收录效果有限；上线正式域名、HTTPS（做百度流量还需 ICP 备案）后，再到 Google Search Console / 百度搜索资源平台提交站点地图并验证站点。
+- 站点域名：`https://sunnybox.asia/muyu/`（子路径部署）；`canonical`、`og:url`、`og:image`、JSON-LD、`robots.txt`、`sitemap.xml` 均已按此地址填写。
+- 子路径限制：`robots.txt` / `sitemap.xml` 需在域名根路径下才能被搜索引擎读取，当前挂在 `/muyu/` 下，待域名根路径可调后再归位。
+- 上线 HTTPS（做百度流量还需 ICP 备案）后，再到 Google Search Console / 百度搜索资源平台提交站点地图并验证站点。
