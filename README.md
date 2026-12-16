@@ -69,6 +69,7 @@
 muyu.html        # 完整页面
 robots.txt       # 搜索引擎抓取规则
 sitemap.xml      # 站点地图
+cover.png        # 社交分享预览图（1200×630，og:image）
 server-nginx.conf# 服务器 Nginx 配置副本（HTTP/HTTPS/跳转/子路径）
 README.md
 ```
