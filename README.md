@@ -86,11 +86,11 @@ README.md
 
 - **证书**：Let's Encrypt（certbot 1.11，webroot 方式），覆盖 `sunnybox.asia`、`www.sunnybox.asia`；证书目录 `/etc/letsencrypt/live/sunnybox.asia/`，有效期约 90 天。
 - **自动续期**：`/etc/cron.d/certbot-renew` 每日 03:00 执行 `certbot renew`，续期后 `nginx -s reload`；HTTP-01 挑战走 80 端口，Nginx 已保留 `/.well-known/acme-challenge/` 目录。
-- **安全组**：需在腾讯云控制台安全组入站规则放行 **TCP 443**（80 已放行）。未放行时 443 外部不通、HTTPS 无法访问，80 会 301 跳到 443 导致打不开。
+- **安全组**：腾讯云安全组已放行 **TCP 80 / 443**；80 域名请求 301 跳转 HTTPS，`www` 在 443 上 301 归一到裸域（与 canonical 一致）。
 - **IP 直连**：80 端口保留默认站点供 IP 直接访问，不强制跳转 HTTPS。
 
 ## SEO 备注
 
 - 站点域名：`https://sunnybox.asia/muyu/`（子路径部署）；`canonical`、`og:url`、`og:image`、JSON-LD、`robots.txt`、`sitemap.xml` 均已按此地址填写。
 - 子路径限制：`robots.txt` / `sitemap.xml` 需在域名根路径下才能被搜索引擎读取，当前挂在 `/muyu/` 下，待域名根路径可调后再归位。
-- HTTPS 证书已签发，待安全组放行 443 后即正式生效；做百度流量还需 ICP 备案，之后再到 Google Search Console / 百度搜索资源平台提交站点地图并验证站点。
+- HTTPS 已正式生效（裸域 + www 均可访问，www 归一到裸域）；做百度流量还需 ICP 备案，之后再到 Google Search Console / 百度搜索资源平台提交站点地图并验证站点。
