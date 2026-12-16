@@ -6,7 +6,7 @@
 
 页面只做一件事：敲木鱼。没有名言警句，没有呼吸引导，没有账号和复杂系统，把手感、声音和沉浸感做到位。
 
-在线体验：<http://82.156.242.188/muyu/>
+在线体验：<https://sunnybox.asia/muyu/>（IP 直连备用：<http://82.156.242.188/muyu/>）
 
 ## 特性
 
@@ -66,9 +66,10 @@
 ## 文件
 
 ```text
-muyu.html   # 完整页面
-robots.txt  # 搜索引擎抓取规则
-sitemap.xml # 站点地图
+muyu.html        # 完整页面
+robots.txt       # 搜索引擎抓取规则
+sitemap.xml      # 站点地图
+server-nginx.conf# 服务器 Nginx 配置副本（HTTP/HTTPS/跳转/子路径）
 README.md
 ```
 
@@ -76,13 +77,20 @@ README.md
 
 纯静态单文件，无构建步骤：
 
-- **CI/CD**：push 到 `main` 触发 GitHub Actions（`.github/workflows/deploy.yml`），经 SSH 把 `muyu.html` 同步为服务器 `/var/www/muyu/index.html`。
-- **服务器**：`82.156.242.188`，Nginx 静态托管，子路径 `/muyu/` 对外访问；站点目录 `/var/www/muyu/`。
+- **CI/CD**：push 到 `main` 触发 GitHub Actions（`.github/workflows/deploy.yml`），经 SSH 把 `muyu.html` 同步为服务器 `/var/www/muyu/index.html`，并同步 `robots.txt`、`sitemap.xml`。
+- **服务器**：`82.156.242.188`（CentOS 7.6，Nginx 1.20.1），子路径 `/muyu/` 对外访问；站点目录 `/var/www/muyu/`。Nginx 配置见 `server-nginx.conf`（线上 `/etc/nginx/conf.d/dsjw.conf`）。
 - **Secret**：仓库需配置 Actions Secret `DEPLOY_SSH_KEY`（部署服务器 SSH 私钥），私钥不明文入库。
 - 本机修改后也可手动同步：`rsync -avz muyu.html root@82.156.242.188:/var/www/muyu/index.html`。
+
+### HTTPS 证书与安全组
+
+- **证书**：Let's Encrypt（certbot 1.11，webroot 方式），覆盖 `sunnybox.asia`、`www.sunnybox.asia`；证书目录 `/etc/letsencrypt/live/sunnybox.asia/`，有效期约 90 天。
+- **自动续期**：`/etc/cron.d/certbot-renew` 每日 03:00 执行 `certbot renew`，续期后 `nginx -s reload`；HTTP-01 挑战走 80 端口，Nginx 已保留 `/.well-known/acme-challenge/` 目录。
+- **安全组**：需在腾讯云控制台安全组入站规则放行 **TCP 443**（80 已放行）。未放行时 443 外部不通、HTTPS 无法访问，80 会 301 跳到 443 导致打不开。
+- **IP 直连**：80 端口保留默认站点供 IP 直接访问，不强制跳转 HTTPS。
 
 ## SEO 备注
 
 - 站点域名：`https://sunnybox.asia/muyu/`（子路径部署）；`canonical`、`og:url`、`og:image`、JSON-LD、`robots.txt`、`sitemap.xml` 均已按此地址填写。
 - 子路径限制：`robots.txt` / `sitemap.xml` 需在域名根路径下才能被搜索引擎读取，当前挂在 `/muyu/` 下，待域名根路径可调后再归位。
-- 上线 HTTPS（做百度流量还需 ICP 备案）后，再到 Google Search Console / 百度搜索资源平台提交站点地图并验证站点。
+- HTTPS 证书已签发，待安全组放行 443 后即正式生效；做百度流量还需 ICP 备案，之后再到 Google Search Console / 百度搜索资源平台提交站点地图并验证站点。
