@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>静心木鱼 - 在线电子木鱼，手机解压静心</title>
+    <meta
+      name="description"
+      content="静心木鱼是一款免费的在线电子木鱼，轻触即可敲击，木质音效、功德飘字、自动敲击三档节奏，手机上打开即用，无需下载。"
+    />
+    <meta name="keywords" content="电子木鱼,在线木鱼,静心木鱼,敲木鱼,解压" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://muyu-site-1300123655.cos-website.ap-hongkong.myqcloud.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="静心木鱼" />
+    <meta property="og:title" content="静心木鱼 - 在线电子木鱼" />
+    <meta
+      property="og:description"
+      content="轻触木鱼，息心忘虑。免费在线电子木鱼，手机即开即用。"
+    />
+    <meta property="og:url" content="https://muyu-site-1300123655.cos-website.ap-hongkong.myqcloud.com/" />
+    <meta property="og:image" content="https://muyu-site-1300123655.cos-website.ap-hongkong.myqcloud.com/cover.jpg" />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="静心木鱼 - 在线电子木鱼" />
+    <meta name="twitter:description" content="轻触木鱼，息心忘虑。免费在线电子木鱼，手机即开即用。" />
+    <meta name="twitter:image" content="https://muyu-site-1300123655.cos-website.ap-hongkong.myqcloud.com/cover.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪵%3C/text%3E%3C/svg%3E"
+    />
+    <!-- 搜索引擎站点验证，拿到验证码后再取消注释 -->
+    <!-- <meta name="google-site-verification" content="xxxx"> -->
+    <!-- <meta name="baidu-site-verification" content="xxxx"> -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#181615" />
+    <style>
+      :root {
+        --bg: #181615;
+        --tx: #ddd3c2;
+        --sub: #7d7367;
+        --gold: #c9a15b;
+        --bd: #3b3631;
+        --chip: #9a8f80;
+        --onbg: #c9a15b;
+        --ontx: #181615;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      :root.light {
+        --bg: #efe6d3;
+        --tx: #3a322a;
+        --sub: #8a7a64;
+        --gold: #9a6f2a;
+        --bd: #b8a784;
+        --chip: #6d5d45;
+        --onbg: #3a322a;
+        --ontx: #efe6d3;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: var(--bg);
+        color: var(--tx);
+        font-family:
+          "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC",
+          "SimSun", serif;
+        touch-action: manipulation;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background 0.5s,
+          color 0.5s;
+      }
+      #app {
+        height: 100%;
+        box-sizing: border-box;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding-top: 8px;
+      }
+      .top {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: 0.4em;
+        padding-left: 0.4em;
+        text-align: center;
+      }
+      .subt {
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        color: var(--sub);
+        margin-top: 6px;
+        text-align: center;
+      }
+      .count {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .count small {
+        font-size: 14px;
+        letter-spacing: 0.15em;
+        color: var(--sub);
+      }
+      .count b {
+        font-size: 48px;
+        font-weight: 300;
+        color: var(--gold);
+        font-variant-numeric: tabular-nums;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .chip {
+        font: inherit;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--bd);
+        background: transparent;
+        color: var(--chip);
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .chip.on {
+        background: var(--onbg);
+        color: var(--ontx);
+        border-color: var(--onbg);
+      }
+      main {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .stage {
+        position: relative;
+        width: min(64vw, 38vh);
+        height: min(64vw, 38vh);
+      }
+      #fish {
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+      #fish svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+      }
+      .ripple {
+        position: absolute;
+        top: 6%;
+        left: 6%;
+        right: 6%;
+        bottom: 6%;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+        pointer-events: none;
+        animation: ripple 1.3s cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+      }
+      .ripple.d {
+        animation-delay: 0.22s;
+        opacity: 0;
+      }
+      .float {
+        position: absolute;
+        left: 50%;
+        top: 6%;
+        margin-left: -48px;
+        width: 96px;
+        text-align: center;
+        font-size: 18px;
+        letter-spacing: 0.1em;
+        color: var(--gold);
+        pointer-events: none;
+        opacity: 0;
+        animation: floatUp 1.4s ease-out forwards;
+      }
+      @keyframes ripple {
+        0% {
+          transform: scale(0.9);
+          opacity: 0.55;
+        }
+        100% {
+          transform: scale(1.9);
+          opacity: 0;
+        }
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translate(var(--dx), 0);
+          opacity: 0;
+        }
+        15% {
+          opacity: 1;
+        }
+        100% {
+          transform: translate(var(--dx), -88px);
+          opacity: 0;
+        }
+      }
+      footer {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 4px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      #tempos {
+        height: 28px;
+        align-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      #tempos.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .hint {
+        font-size: 12px;
+        letter-spacing: 0.35em;
+        color: var(--sub);
+        margin: 0;
+      }
+      .reset {
+        font: inherit;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        color: var(--sub);
+        background: none;
+        border: 0;
+        padding: 4px;
+        text-decoration: underline dotted;
+        text-underline-offset: 4px;
+      }
+      .seo {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: var(--sub);
+        margin: 0;
+        text-align: center;
+        opacity: 0.8;
+      }
+      #about {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      #about[hidden] {
+        display: none;
+      }
+      .about-box {
+        max-width: 420px;
+        max-height: 80%;
+        overflow: auto;
+        box-sizing: border-box;
+        background: var(--bg);
+        border: 1px solid var(--bd);
+        border-radius: 16px;
+        padding: 20px;
+        font-size: 14px;
+        line-height: 1.9;
+        color: var(--tx);
+      }
+      .about-box h2 {
+        margin: 0 0 8px;
+        font-size: 16px;
+        letter-spacing: 0.2em;
+      }
+      .about-box p {
+        margin: 0 0 10px;
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "静心木鱼",
+        "alternateName": "在线电子木鱼",
+        "url": "https://muyu-site-1300123655.cos-website.ap-hongkong.myqcloud.com/",
+        "description": "免费的在线电子木鱼，木质音效、功德飘字、自动敲击，手机即开即用。",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "zh-CN",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      }
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?0cc4dcdc4da29347dc2c8ecaf233ded6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="top">
+          <button class="chip" id="theme"></button>
+          <div>
+            <h1>静心木鱼</h1>
+            <div class="subt">心随声寂 · 息随音平</div>
+          </div>
+          <button class="chip" id="snd"></button>
+        </div>
+        <div class="count"><small>今日功德</small><b id="num">0</b></div>
+        <div class="chips" id="labels"></div>
+      </header>
+
+      <main>
+        <div class="stage" id="stage">
+          <div id="fish" role="button" aria-label="敲木鱼">
+            <svg viewBox="0 0 200 190">
+              <defs>
+                <radialGradient id="wood" cx="38%" cy="30%" r="80%">
+                  <stop offset="0" stop-color="#d9a45a" />
+                  <stop offset=".45" stop-color="#a8692f" />
+                  <stop offset="1" stop-color="#4a2612" />
+                </radialGradient>
+                <linearGradient id="cush" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#6e2a22" />
+                  <stop offset="1" stop-color="#2e1210" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="100" cy="166" rx="84" ry="16" fill="url(#cush)" />
+              <ellipse
+                cx="100"
+                cy="160"
+                rx="70"
+                ry="10"
+                fill="#8a3a2c"
+                opacity=".55"
+              />
+              <ellipse cx="100" cy="92" rx="84" ry="72" fill="url(#wood)" />
+              <g
+                fill="none"
+                stroke="#3a1c0c"
+                stroke-opacity=".28"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              >
+                <path d="M30 70 Q100 40 170 70" />
+                <path d="M22 92 Q100 58 178 92" />
+                <path d="M26 114 Q100 84 174 114" />
+                <path d="M44 48 Q100 28 156 48" />
+              </g>
+              <path
+                d="M118 36 q16 4 26 16"
+                fill="none"
+                stroke="#f3d9a0"
+                stroke-opacity=".35"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <ellipse
+                cx="72"
+                cy="58"
+                rx="30"
+                ry="15"
+                fill="#fff"
+                opacity=".11"
+                transform="rotate(-24 72 58)"
+              />
+              <path
+                d="M38 112 Q100 146 162 112"
+                fill="none"
+                stroke="#1d0d06"
+                stroke-width="11"
+                stroke-linecap="round"
+              />
+              <path
+                d="M44 109 Q100 139 156 109"
+                fill="none"
+                stroke="#000"
+                stroke-opacity=".5"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="100"
+                cy="82"
+                r="13"
+                fill="none"
+                stroke="#f0cf8a"
+                stroke-opacity=".45"
+                stroke-width="1.5"
+              />
+              <circle cx="100" cy="82" r="5" fill="#f0cf8a" fill-opacity=".4" />
+            </svg>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <div class="row">
+          <button class="chip" id="m-manual">手动敲击</button>
+          <button class="chip" id="m-auto">自动敲击</button>
+        </div>
+        <div class="row" id="tempos"></div>
+        <p class="hint">轻触木鱼，息心忘虑</p>
+        <p class="seo">在线电子木鱼 · 木质音效 · 手机即开即用</p>
+        <div class="row">
+          <button class="reset" id="reset">重置今日计数</button>
+          <button class="reset" id="about-open">关于</button>
+        </div>
+      </footer>
+    </div>
+
+    <div id="about" hidden>
+      <div class="about-box">
+        <h2>关于静心木鱼</h2>
+        <p>
+          静心木鱼是一款免费的在线电子木鱼，专注于敲击本身，没有广告和复杂功能。轻触木鱼，即可听到清润的木质敲击声，并看到涟漪与「功德
+          +1」飘字。
+        </p>
+        <p>
+          支持手动敲击与自动敲击，自动模式有悠缓、适中、密集三档节奏；可切换暗色与宣纸暖白两种主题。
+        </p>
+        <p>
+          音效由浏览器实时合成，无需下载任何文件。你的功德计数只保存在本机浏览器中。
+        </p>
+        <button class="chip" id="about-close">关闭</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "muyu-v1";
+        var LABELS = ["功德 +1", "烦恼 -1", "静心 +1", "压力 -1"];
+        var TEMPOS = [
+          [2500, "悠缓"],
+          [1000, "适中"],
+          [500, "密集"],
+        ];
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+
+        /* ---------- 状态与持久化 ---------- */
+        var today = new Date().toDateString();
+        var S = {
+          date: today,
+          count: 0,
+          tempo: 1000,
+          label: 0,
+          sound: true,
+          light: false,
+        };
+        try {
+          var raw = localStorage.getItem(KEY);
+          if (raw) {
+            var o = JSON.parse(raw);
+            for (var k in o) S[k] = o[k];
+            if (S.date !== today) {
+              S.date = today;
+              S.count = 0;
+            }
+          }
+        } catch (e) {}
+        function save() {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(S));
+          } catch (e) {}
+        }
+
+        var mode = "manual",
+          timer = null;
+
+        /* ---------- 界面刷新 ---------- */
+        function setOn(el, on) {
+          el.className = "chip" + (on ? " on" : "");
+        }
+        function render() {
+          $("num").textContent = S.count;
+          document.documentElement.className = S.light ? "light" : "";
+          $("theme").textContent = S.light ? "夜" : "昼";
+          $("snd").textContent = S.sound ? "音开" : "音关";
+          var ls = $("labels").children;
+          for (var i = 0; i < ls.length; i++) setOn(ls[i], i === S.label);
+          var ts = $("tempos").children;
+          for (var j = 0; j < ts.length; j++)
+            setOn(ts[j], TEMPOS[j][0] === S.tempo);
+          setOn($("m-manual"), mode === "manual");
+          setOn($("m-auto"), mode === "auto");
+          $("tempos").className = "row" + (mode === "auto" ? " show" : "");
+          $("tempos").id = "tempos";
+        }
+
+        LABELS.forEach(function (l, i) {
+          var b = document.createElement("button");
+          b.className = "chip";
+          b.textContent = l.split(" ")[0];
+          b.onclick = function () {
+            S.label = i;
+            save();
+            render();
+          };
+          $("labels").appendChild(b);
+        });
+        TEMPOS.forEach(function (t) {
+          var b = document.createElement("button");
+          b.className = "chip";
+          b.textContent = t[1] + " · " + t[0] / 1000 + "s";
+          b.onclick = function () {
+            S.tempo = t[0];
+            save();
+            render();
+            if (mode === "auto") startAuto();
+          };
+          $("tempos").appendChild(b);
+        });
+
+        /* ---------- Web Audio：木鱼合成 ---------- */
+        var ctx = null,
+          noiseBuf = null;
+        function getCtx() {
+          if (!ctx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            ctx = new AC();
+          }
+          if (ctx.state === "suspended") ctx.resume();
+          return ctx;
+        }
+
+        function knock() {
+          var c = getCtx();
+          if (!c) return;
+          var t = c.currentTime;
+          var master = c.createGain();
+          master.gain.value = 0.85;
+          master.connect(c.destination);
+
+          // 1) 瞬态撞击层：800Hz → 300Hz / 15ms，高通
+          var hp = c.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.value = 260;
+          var ag = c.createGain();
+          ag.gain.setValueAtTime(0.7, t);
+          ag.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+          var ao = c.createOscillator();
+          ao.type = "triangle";
+          ao.frequency.setValueAtTime(800, t);
+          ao.frequency.exponentialRampToValueAtTime(300, t + 0.015);
+          ao.connect(hp);
+          hp.connect(ag);
+          ag.connect(master);
+          ao.start(t);
+          ao.stop(t + 0.06);
+
+          // 2) 木体空腔共鸣：噪声激励 + 双并联带通(480/720Hz)，指数衰减 0.35s
+          if (!noiseBuf) {
+            noiseBuf = c.createBuffer(
+              1,
+              Math.floor(c.sampleRate * 0.03),
+              c.sampleRate,
+            );
+            var d = noiseBuf.getChannelData(0);
+            for (var i = 0; i < d.length; i++)
+              d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+          }
+          var ns = c.createBufferSource();
+          ns.buffer = noiseBuf;
+          [
+            [480, 9, 7],
+            [720, 11, 4.5],
+          ].forEach(function (p) {
+            var bp = c.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.value = p[0];
+            bp.Q.value = p[1];
+            var eg = c.createGain();
+            eg.gain.setValueAtTime(p[2], t);
+            eg.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+            ns.connect(bp);
+            bp.connect(eg);
+            eg.connect(master);
+          });
+          ns.start(t);
+
+          // 3) 低频木腔音
+          var bo = c.createOscillator(),
+            bg = c.createGain();
+          bo.type = "sine";
+          bo.frequency.setValueAtTime(500, t);
+          bo.frequency.exponentialRampToValueAtTime(420, t + 0.12);
+          bg.gain.setValueAtTime(0.5, t);
+          bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+          bo.connect(bg);
+          bg.connect(master);
+          bo.start(t);
+          bo.stop(t + 0.4);
+
+          bo.onended = function () {
+            try {
+              master.disconnect();
+            } catch (e) {}
+          };
+        }
+
+        /* ---------- 敲击 ---------- */
+        var fish = $("fish"),
+          stage = $("stage");
+        function addFx(cls, dx) {
+          var el = document.createElement("span");
+          el.className = cls;
+          if (cls === "float") {
+            el.textContent = LABELS[S.label];
+            el.style.setProperty("--dx", dx + "px");
+          }
+          stage.insertBefore(el, fish);
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 1600);
+        }
+
+        function hit() {
+          if (S.sound) {
+            try {
+              knock();
+            } catch (e) {}
+          }
+          if (navigator.vibrate) navigator.vibrate([15]);
+          if (fish.animate) {
+            fish.animate(
+              [{ transform: "scale(.92)" }, { transform: "scale(1)" }],
+              { duration: 280, easing: "cubic-bezier(.34,1.9,.64,1)" },
+            );
+          }
+          S.count += 1;
+          $("num").textContent = S.count;
+          save();
+          addFx("ripple", 0);
+          addFx("ripple d", 0);
+          addFx("float", Math.round((Math.random() - 0.5) * 70));
+          while (stage.children.length > 24)
+            stage.removeChild(stage.firstChild);
+        }
+
+        // 兼容微信 X5/XWeb 等不支持 PointerEvent 的内核：touchstart + mousedown，并去重
+        var lastTouch = 0;
+        fish.addEventListener(
+          "touchstart",
+          function (e) {
+            e.preventDefault();
+            lastTouch = Date.now();
+            var n = e.touches ? Math.max(1, e.changedTouches.length) : 1;
+            for (var i = 0; i < n; i++) hit();
+          },
+          { passive: false },
+        );
+        fish.addEventListener("mousedown", function (e) {
+          if (Date.now() - lastTouch < 800) return;
+          e.preventDefault();
+          hit();
+        });
+        document.addEventListener("contextmenu", function (e) {
+          e.preventDefault();
+        });
+
+        /* ---------- iOS 音频解锁 ---------- */
+        function unlock() {
+          try {
+            var c = getCtx();
+            if (!c) return;
+            var s = c.createBufferSource();
+            s.buffer = c.createBuffer(1, 1, 22050);
+            s.connect(c.destination);
+            s.start(0);
+          } catch (e) {}
+        }
+        document.addEventListener("touchend", unlock, {
+          once: true,
+          passive: true,
+        });
+        document.addEventListener("click", unlock, {
+          once: true,
+          passive: true,
+        });
+
+        /* ---------- 自动敲击 ---------- */
+        function stopAuto() {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+        }
+        function startAuto() {
+          stopAuto();
+          timer = setInterval(hit, S.tempo);
+        }
+
+        $("m-manual").onclick = function () {
+          mode = "manual";
+          stopAuto();
+          render();
+        };
+        $("m-auto").onclick = function () {
+          mode = "auto";
+          startAuto();
+          render();
+        };
+        $("theme").onclick = function () {
+          S.light = !S.light;
+          save();
+          render();
+        };
+        $("snd").onclick = function () {
+          S.sound = !S.sound;
+          save();
+          render();
+        };
+        $("reset").onclick = function () {
+          S.count = 0;
+          save();
+          render();
+        };
+        $("about-open").onclick = function () {
+          $("about").hidden = false;
+        };
+        $("about-close").onclick = function () {
+          $("about").hidden = true;
+        };
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
