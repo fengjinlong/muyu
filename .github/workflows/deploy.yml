@@ -27,5 +27,5 @@ jobs:
           SSH="ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
           rsync -avz -e "$SSH" muyu.html \
             root@82.156.242.188:/var/www/muyu/index.html
-          rsync -avz -e "$SSH" robots.txt sitemap.xml cover.png \
+          rsync -avz -e "$SSH" robots.txt sitemap.xml cover.jpg \
             root@82.156.242.188:/var/www/muyu/
